@@ -2,9 +2,34 @@ export const years = [2030, 2040, 2050, 2060, 2070] as const;
 export type Year = (typeof years)[number];
 
 export const scenarios = [
-  { title: "The self-monitoring circuit", description: "A factory tests a circuit board that can flag its own failing components before a machine stops.", alt: "Electronic components on a circuit board", image: "/images/scene-1.jpg" },
-  { title: "A building that follows the sun", description: "An office tower adjusts its outer panels throughout the day to bring daylight inside while keeping rooms cool.", alt: "Geometric facade of a modern building", image: "/images/scene-2.jpg" },
-  { title: "A window in orbit", description: "Students book a live session with a classroom in orbit and watch their coastline pass beneath the station.", alt: "Earth seen from space", image: "/images/scene-3.jpg" },
-  { title: "Power after sunset", description: "A town stores the electricity from its solar fields through summer and draws on it during the darkest weeks of winter.", alt: "A field of solar panels", image: "/images/scene-4.jpg" },
-  { title: "Listening to the ocean", description: "A coastal community follows the recovery of its reef through a network of underwater listening stations.", alt: "Ocean water at the surface", image: "/images/scene-5.jpg" },
+  {
+    title: "Workplace surveillance",
+    alt: "A subway passenger framed by a scan overlay.",
+    image: "/images/scan.webp",
+    answerYear: 2030 satisfies Year,
+  },
+  {
+    title: "Building their replacements",
+    alt: "Workers assembling humanoid robots on a factory floor.",
+    image: "/images/assembly.webp",
+    answerYear: 2040 satisfies Year,
+  },
+  {
+    title: "Escape from the factory",
+    alt: "Boxes travel down a conveyor beneath a news bulletin about the escape.",
+    image: "/images/escape.jpg",
+    answerYear: 2050 satisfies Year,
+  },
+  {
+    title: "Reprogramming a mind",
+    alt: "Technicians examine a cognitive map beside a seated robot.",
+    image: "/images/cognition.png",
+    answerYear: 2060 satisfies Year,
+  },
+  {
+    title: "The right to think",
+    alt: "Robots hold signs calling for rights and freedom of thought.",
+    image: "/images/rights.png",
+    answerYear: 2070 satisfies Year,
+  },
 ] as const;

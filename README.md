@@ -26,16 +26,6 @@ Run `npm run typecheck` and `npm run build` with the dev server stopped. Use `np
 ## Project structure and design status
 
 - `app/page.tsx` handles the start screen, year selection, session results and replay. Session state resets on refresh.
-- `data/scenarios.ts` holds the allowed years and five replaceable demo captions. The images illustrate speculative settings. The team has yet to supply official scenarios, an answer key or scoring rules. The demo records predictions and displays the selected decades.
+- `data/scenarios.ts` holds the allowed years, scenario descriptions and answer years for the five team-provided images. Players receive feedback after each guess and a per-scenario breakdown at the end.
 - `public/images/` contains all five photos. Replace a photo and its caption and alt text together.
 - `app/layout.tsx` and `app/globals.css` define the English document, metadata and responsive layout.
-
-## Demo image sources
-
-Photos sourced from Unsplash and bundled locally:
-
-- [Scene 1](https://images.unsplash.com/photo-1518770660439-4636190af475)
-- [Scene 2](https://images.unsplash.com/photo-1518005020951-eccb494ad742)
-- [Scene 3](https://images.unsplash.com/photo-1446776811953-b23d57bd21aa)
-- [Scene 4](https://images.unsplash.com/photo-1509391366360-2e959784a276)
-- [Scene 5](https://images.unsplash.com/photo-1518837695005-2083093ee35b)
