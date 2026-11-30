@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { scenarios, years } from "../data/scenarios";
 import { distanceKm, type Place } from "../lib/geo";
 import WorldMap from "./world-map";
@@ -46,24 +46,11 @@ function shuffledScenarios() {
 }
 
 export default function Game() {
-  const [screen, setScreen] = useState<"intro" | "preview" | "play" | "feedback" | "results">("intro");
+  const [screen, setScreen] = useState<"intro" | "play" | "feedback" | "results">("intro");
   const [guesses, setGuesses] = useState<Guess[]>([]);
   const [year, setYear] = useState<number>(startYear);
   const [pin, setPin] = useState<Place | null>(null);
   const [rounds, setRounds] = useState<readonly Scenario[]>(scenarios);
-  const [preview, setPreview] = useState<readonly Scenario[]>(scenarios);
-  const [previewIndex, setPreviewIndex] = useState(0);
-  const [loadedImage, setLoadedImage] = useState<string | null>(null);
-  const previewScene = preview[previewIndex];
-
-  useEffect(() => {
-    if (screen !== "preview" || loadedImage !== previewScene.image) return;
-    const timer = window.setTimeout(() => {
-      if (previewIndex + 1 === preview.length) setScreen("play");
-      else setPreviewIndex(previewIndex + 1);
-    }, 5000);
-    return () => window.clearTimeout(timer);
-  }, [screen, loadedImage, previewScene.image, previewIndex, preview.length]);
 
   const index = Math.min(guesses.length, rounds.length - 1);
   const scene = rounds[index];
@@ -74,13 +61,10 @@ export default function Game() {
 
   function start() {
     setRounds(shuffledScenarios());
-    setPreview(shuffledScenarios());
-    setPreviewIndex(0);
-    setLoadedImage(null);
     setGuesses([]);
     setYear(startYear);
     setPin(null);
-    setScreen("preview");
+    setScreen("play");
   }
 
   function advance() {
@@ -96,8 +80,7 @@ export default function Game() {
       <header className="top">
         <span className="brand"><span className="mark" aria-hidden="true">◷</span> Future Time Guesser</span>
         {(screen === "play" || screen === "feedback") && <span className="label">Scenario {index + 1} of {rounds.length}</span>}
-        {screen === "preview" && <span className="label" aria-live="polite">Preview {previewIndex + 1} of {preview.length}</span>}
-        {screen !== "intro" && screen !== "preview" && <span className="tally"><strong>{format(total)}</strong> pts</span>}
+        {screen !== "intro" && <span className="tally"><strong>{format(total)}</strong> pts</span>}
       </header>
 
       {screen === "intro" ? (
@@ -105,17 +88,10 @@ export default function Game() {
           <p className="label">2030 — 2070</p>
           <h1>Guess the<br /><em>future.</em></h1>
           <blockquote>If AI is very successful and recursive self improvement occurs before 2030</blockquote>
-          <p>Preview five images for five seconds each. Then, for each scenario, slide to the year you think it happens and drop a pin where you think it is. The closer you get, the more you score: up to {format(maxPoints)} points for the year and {format(maxPoints)} for the place.</p>
+          <p>For each of five scenarios, slide to the year you think it happens and drop a pin where you think it is. The closer you get, the more you score: up to {format(maxPoints)} points for the year and {format(maxPoints)} for the place.</p>
           <button className="primary" onClick={start}>Start game</button>
         </section>
-      ) : screen === "preview" ? <>
-        <section className="stage">
-          <div className="photo">
-            <img key={previewScene.image} src={previewScene.image} alt={previewScene.alt} onLoad={() => setLoadedImage(previewScene.image)} />
-          </div>
-        </section>
-        <footer className="bar"><p className="note">Take a look at each scene. Guessing starts after the preview.</p></footer>
-      </> : screen === "play" ? <>
+      ) : screen === "play" ? <>
         <section className="stage">
           <div className="photo"><img src={scene.image} alt={scene.alt} /></div>
           <div className="dock">
