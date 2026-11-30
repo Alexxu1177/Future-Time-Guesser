@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type WheelEvent } from "react";
 import world from "../data/world-map.json";
+import flood from "../data/flood.json";
 import seaIce from "../data/sea-ice.json";
 import { describePlace, project, unproject, type Place } from "../lib/geo";
 
@@ -118,6 +119,7 @@ export default function WorldMap({ year, pin, onPin, marks = [], zoomToMarks = f
 
   // Each entry holds one outline per year, starting at seaIce.firstYear.
   const iceYear = Math.max(0, Math.min(seaIce.north_min.length - 1, year - seaIce.firstYear));
+  const floodStep = Math.max(0, Math.min(flood.steps.length - 1, Math.floor((year - flood.firstYear) / flood.step)));
 
   return (
     <div className="map">
@@ -127,8 +129,8 @@ export default function WorldMap({ year, pin, onPin, marks = [], zoomToMarks = f
         tabIndex={0}
         role="application"
         aria-label={onPin
-          ? `World map with projected sea ice for ${year}. Click to drop your pin, or use the arrow keys. ${pin ? `Pin at ${describePlace(pin)}.` : "No pin yet."}`
-          : `World map with projected sea ice for ${year}.`}
+          ? `World map. Click to drop your pin, or use the arrow keys. ${pin ? `Pin at ${describePlace(pin)}.` : "No pin yet."}`
+          : "World map."}
         className={onPin ? "pickable" : undefined}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -142,9 +144,11 @@ export default function WorldMap({ year, pin, onPin, marks = [], zoomToMarks = f
           <path className="ice winter" d={seaIce.north_max[iceYear] + seaIce.south_max[iceYear]} />
           <path className="ice summer" d={seaIce.north_min[iceYear] + seaIce.south_min[iceYear]} />
           <path className="land" d={world.land} />
-          <path className="land-ice" d={world.landIce} />
           <path className="borders" d={world.borders} />
           <path className="coast" d={world.land} />
+          {/* Flooded lowlands are painted in the sea colour over the land, its borders and its old coastline. */}
+          <path className="flood" fillRule="evenodd" d={flood.shapes[flood.steps[floodStep]]} />
+          <path className="land-ice" d={world.landIce} />
           {marks.map(mark => {
             const [x1, y1] = project(mark.guess);
             const [x2, y2] = project(mark.answer);
@@ -158,16 +162,6 @@ export default function WorldMap({ year, pin, onPin, marks = [], zoomToMarks = f
       <div className="map-zoom">
         <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.6)}>+</button>
         <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.6)}>−</button>
-      </div>
-      <div className="map-legend">
-        <p><strong>{year}</strong> · projected sea ice</p>
-        <ul>
-          <li><i className="summer" />Left at the end of summer</li>
-          <li><i className="winter" />Reached at the end of winter</li>
-          <li><i className="land-ice" />Ice sheets and glaciers, as today</li>
-        </ul>
-        <p className="source">CMIP6 · {seaIce.scenario} · median of {seaIce.models} models</p>
-        <p className="source">Coastlines: sea-level rise to 2070 is too small to show</p>
       </div>
     </div>
   );

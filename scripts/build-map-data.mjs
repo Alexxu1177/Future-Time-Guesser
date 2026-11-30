@@ -1,9 +1,11 @@
-// Regenerates data/world-map.json (coastlines, borders, land ice) and data/sea-ice.json
-// (projected sea-ice edge for every year of the game).
+// Regenerates data/world-map.json (coastlines, borders, land ice), data/sea-ice.json
+// (projected sea-ice edge for every year of the game) and data/flood.json (exaggerated
+// coastal flooding in five-year steps).
 //
 // Usage: node scripts/build-map-data.mjs <inputs folder>
 // The inputs folder needs:
 //   sea-ice-grid.json                         from scripts/fetch-sea-ice.py
+//   flood-rings.json                          from scripts/fetch-flood.py
 //   ne_50m_glaciated_areas.geojson            } Natural Earth (public domain), from
 //   ne_50m_antarctic_ice_shelves_polys.geojson } github.com/nvkelso/natural-earth-vector/tree/master/geojson
 // Coastlines and borders come from Natural Earth 1:50m via the `world-atlas` package.
@@ -77,6 +79,22 @@ for (const [layer, grids] of Object.entries(ice.layers)) {
   seaIce[layer] = years.map((_, i) => iceEdge(grids[i], lats));
 }
 
+// ---- Flooding --------------------------------------------------------------
+const flood = read("flood-rings.json");
+// Elevations are whole metres, so neighbouring periods can share a shape: store each once.
+const floodShapes = [];
+const floodSteps = flood.levels.map(level => {
+  const d = level.rings.map(ring => ringPath(ring, 0.3)).join("");
+  if (!floodShapes.includes(d)) floodShapes.push(d);
+  return floodShapes.indexOf(d);
+});
+
+writeFileSync("data/flood.json", JSON.stringify({
+  firstYear: flood.levels[0].year,
+  step: flood.levels[1].year - flood.levels[0].year,
+  steps: floodSteps,
+  shapes: floodShapes,
+}));
 writeFileSync("data/world-map.json", JSON.stringify({
   width: WIDTH,
   height,
@@ -91,4 +109,5 @@ writeFileSync("data/sea-ice.json", JSON.stringify({
   ...seaIce,
 }));
 console.log(`${ice.models.length} models, ${years.length} years, map ${WIDTH}x${height}`);
+console.log("flood steps", floodSteps.join(" "), "shape sizes", floodShapes.map(d => d.length).join(" "));
 for (const [layer, paths] of Object.entries(seaIce)) console.log(layer, "path sizes", [0, 10, 20, 30, 40].map(i => paths[i].length).join(" "));

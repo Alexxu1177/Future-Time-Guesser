@@ -106,7 +106,6 @@ export default function Game() {
           <h1>Guess the<br /><em>future.</em></h1>
           <blockquote>If AI is very successful and recursive self improvement occurs before 2030</blockquote>
           <p>Preview five images for five seconds each. Then, for each scenario, slide to the year you think it happens and drop a pin where you think it is. The closer you get, the more you score: up to {format(maxPoints)} points for the year and {format(maxPoints)} for the place.</p>
-          <p>The map’s sea ice shrinks as you move through the decades, following climate-model projections for a high-emissions future.</p>
           <button className="primary" onClick={start}>Start game</button>
         </section>
       ) : screen === "preview" ? <>

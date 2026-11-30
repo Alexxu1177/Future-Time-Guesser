@@ -40,7 +40,7 @@ button:focus-visible, svg:focus-visible { outline: 3px solid #452c23; outline-of
 .dock:hover, .dock:focus-within { width: min(60rem, 64cqw, calc((100cqh - 2rem) * 2)); }
 .dock-hint { position: absolute; left: .5rem; bottom: .5rem; padding: .2rem .55rem; border-radius: 1rem; background: rgb(252 248 241 / .92); font-size: .78rem; font-weight: 600; pointer-events: none; }
 .dock:hover .dock-hint, .dock:focus-within .dock-hint { display: none; }
-.dock:not(:hover):not(:focus-within) :is(.map-legend, .map-zoom) { display: none; }
+.dock:not(:hover):not(:focus-within) .map-zoom { display: none; }
 .thumb { left: 1.5rem; width: 17rem; }
 .thumb img { display: block; width: 100%; }
 .stage-map { position: absolute; inset: 0; }
@@ -51,7 +51,8 @@ button:focus-visible, svg:focus-visible { outline: 3px solid #452c23; outline-of
 .map svg:focus-visible { outline-offset: -3px; }
 .sea { fill: var(--sea); }
 .land { fill: var(--land); }
-.ice, .land-ice { pointer-events: none; }
+.ice, .land-ice, .flood { pointer-events: none; }
+.flood { fill: var(--sea); }
 .ice.winter { fill: rgb(255 255 255 / .42); }
 .ice.summer { fill: var(--ice); stroke: rgb(70 100 115 / .55); stroke-width: .6; vector-effect: non-scaling-stroke; }
 .land-ice { fill: #FBFAF7; }
@@ -69,15 +70,6 @@ button:focus-visible, svg:focus-visible { outline: 3px solid #452c23; outline-of
 .map-zoom button { width: 2rem; height: 2rem; background: var(--panel); font-size: 1.15rem; line-height: 1; }
 .map-zoom button + button { border-top: 1px solid var(--line); }
 .map-zoom button:focus-visible { outline-offset: -3px; }
-.map-legend { position: absolute; left: .6rem; bottom: .6rem; padding: .5rem .65rem; border-radius: .4rem; background: rgb(252 248 241 / .94); box-shadow: 0 0 0 1px rgb(48 37 31 / .15); font-size: .76rem; line-height: 1.35; pointer-events: none; }
-.stage-map .map-legend { left: auto; right: .6rem; }
-.map-legend ul { margin: .25rem 0 .1rem; display: grid; gap: .15rem; }
-.map-legend li { display: flex; align-items: center; gap: .45rem; }
-.map-legend i { width: 1.1rem; height: .7rem; border-radius: .15rem; box-shadow: 0 0 0 1px rgb(70 100 115 / .6); }
-.map-legend i.summer { background: var(--ice); }
-.map-legend i.winter { background: color-mix(in srgb, var(--sea) 58%, white); }
-.map-legend i.land-ice { background: #FBFAF7; box-shadow: 0 0 0 1px rgb(48 37 31 / .5); }
-.map-legend .source { margin-top: .2rem; color: var(--muted); font-size: .7rem; }
 
 .bar { display: flex; align-items: center; gap: 2rem; min-height: 5.5rem; padding: .8rem 1.5rem; border-top: 1px solid var(--line); background: var(--panel); }
 .bar > .primary { margin-left: auto; }

@@ -8,3 +8,4 @@ npm-debug.log*
 .DS_Store
 inputs/
 sea-ice-cache/
+flood-cache/
