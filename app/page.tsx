@@ -123,11 +123,16 @@ export default function Game() {
           </div>
         </footer>
       </> : screen === "feedback" && current && currentScore ? <>
-        <section className="stage">
+        <section className="stage reveal">
+          <article className="record">
+            <img src={scene.image} alt={scene.alt} />
+            <p className="label">{scene.answerYear} · {scene.place}</p>
+            <h1>{scene.headline}</h1>
+            {scene.explanation && <p>{scene.explanation}</p>}
+          </article>
           <div className="stage-map">
             <WorldMap key={`answer ${index}`} year={scene.answerYear} marks={[{ guess: current, answer: scene, label: scene.place }]} zoomToMarks />
           </div>
-          <div className="thumb"><img src={scene.image} alt={scene.alt} /></div>
         </section>
         <footer className="bar" aria-live="polite">
           <div className="result">

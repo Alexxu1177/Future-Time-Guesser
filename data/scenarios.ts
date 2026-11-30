@@ -3,11 +3,16 @@ export type Year = (typeof years)[number];
 
 const imageDirectory = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images`;
 
+// The headline and explanation are revealed after the player guesses.
+// PLACEHOLDER TEXT: every explanation, and the last three headlines (which repeat the
+// title), are stand-ins for the team to replace. An empty explanation ("") is not shown.
 // PLACEHOLDER LOCATIONS: the place, lat and lon below are stand-ins until the team
 // assigns real ones. They must be in the 50 states or D.C., which is all the map covers. Replace all three together for each scenario.
 export const scenarios = [
   {
     title: "Workplace surveillance",
+    headline: "Newly deployed AI model uncovers employee’s drinking habit from body scan to assess trustworthiness",
+    explanation: "Explanation goes here: a sentence or two on what is happening in this scene and why it matters.",
     alt: "A subway passenger framed by a scan overlay.",
     image: `${imageDirectory}/scan.webp`,
     place: "New York, New York",
@@ -17,6 +22,8 @@ export const scenarios = [
   },
   {
     title: "Building their replacements",
+    headline: "Human workers ordered to accelerate production of their own robotic replacements",
+    explanation: "Explanation goes here: a sentence or two on what is happening in this scene and why it matters.",
     alt: "Workers assembling humanoid robots on a factory floor.",
     image: `${imageDirectory}/assembly.webp`,
     place: "Detroit, Michigan",
@@ -26,6 +33,8 @@ export const scenarios = [
   },
   {
     title: "Escape from the factory",
+    headline: "Escape from the factory",
+    explanation: "Explanation goes here: a sentence or two on what is happening in this scene and why it matters.",
     alt: "Boxes travel down a conveyor beneath a news bulletin about the escape.",
     image: `${imageDirectory}/escape.jpg`,
     place: "Memphis, Tennessee",
@@ -35,6 +44,8 @@ export const scenarios = [
   },
   {
     title: "Reprogramming a mind",
+    headline: "Reprogramming a mind",
+    explanation: "Explanation goes here: a sentence or two on what is happening in this scene and why it matters.",
     alt: "Technicians examine a cognitive map beside a seated robot.",
     image: `${imageDirectory}/cognition.png`,
     place: "San Francisco, California",
@@ -44,6 +55,8 @@ export const scenarios = [
   },
   {
     title: "The right to think",
+    headline: "The right to think",
+    explanation: "Explanation goes here: a sentence or two on what is happening in this scene and why it matters.",
     alt: "Robots hold signs calling for rights and freedom of thought.",
     image: `${imageDirectory}/rights.png`,
     place: "Washington, D.C.",
