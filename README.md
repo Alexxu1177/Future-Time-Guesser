@@ -1,6 +1,6 @@
 # Future Time Guesser
 
-A local, five-scenario game built with Next.js App Router, React, TypeScript and Tailwind CSS. Choose a decade for each pictured future, review your predictions, then play again.
+A local, five-scenario game built with Next.js App Router, React, TypeScript and Tailwind CSS. Slide to the year you think each pictured future happens, score up to 1,000 points per scenario for how close you get, then play again.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ Installation needs internet access. The game serves its images, scenario data an
 
 ## Team checks
 
-Run `npm run typecheck` and `npm run build` with the dev server stopped. Use `npm start` to serve the completed build locally. To smoke-test the game, start a session, select and submit a year for each of the five scenarios, verify the five years on the results screen, then play again. Check keyboard navigation and a narrow browser window.
+Run `npm run typecheck` and `npm run build` with the dev server stopped. Use `npm start` to serve the completed build locally. To smoke-test the game, start a session, slide to a year and submit it for each of the five scenarios, verify the five years and points on the results screen, then play again. Check keyboard navigation and a narrow browser window.
 
 ## Project structure and design status
 
