@@ -1,0 +1,33 @@
+import { geoEquirectangular } from "d3-geo";
+import world from "../data/world-map.json";
+
+export type Place = { lat: number; lon: number };
+
+// Must match the projection used by scripts/build-map-data.mjs.
+const projection = geoEquirectangular().fitSize([world.width, world.height], { type: "Sphere" });
+
+export function project({ lat, lon }: Place): [number, number] {
+  return projection([lon, lat]) as [number, number];
+}
+
+/** Map coordinates back to a place, or null when the point is off the globe. */
+export function unproject(x: number, y: number): Place | null {
+  const inverted = projection.invert?.([x, y]);
+  if (!inverted) return null;
+  const [lon, lat] = inverted;
+  if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+  const [backX, backY] = project({ lat, lon });
+  return Math.hypot(backX - x, backY - y) < 0.5 ? { lat, lon } : null;
+}
+
+export function distanceKm(a: Place, b: Place) {
+  const radians = (degrees: number) => (degrees * Math.PI) / 180;
+  const dLat = radians(b.lat - a.lat);
+  const dLon = radians(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(radians(a.lat)) * Math.cos(radians(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+export function describePlace({ lat, lon }: Place) {
+  return `${Math.abs(lat).toFixed(0)}°${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(0)}°${lon >= 0 ? "E" : "W"}`;
+}
