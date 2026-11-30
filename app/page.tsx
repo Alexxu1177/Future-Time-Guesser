@@ -19,9 +19,9 @@ function yearPoints(guess: number, answer: number) {
   return Math.round(maxPoints * (1 - Math.abs(guess - answer) / (maxYear - minYear)));
 }
 
-// Full marks on the spot, about a third left at 2,000 km, nearly nothing across the world.
+// Full marks on the spot, about a third left at 600 km, nearly nothing across the country.
 function placePoints(km: number) {
-  return Math.round(maxPoints * Math.exp(-km / 2000));
+  return Math.round(maxPoints * Math.exp(-km / 600));
 }
 
 function yearsOff(guess: number, answer: number) {
@@ -88,7 +88,7 @@ export default function Game() {
           <p className="label">2030 — 2070</p>
           <h1>Guess the<br /><em>future.</em></h1>
           <blockquote>If AI is very successful and recursive self improvement occurs before 2030</blockquote>
-          <p>For each of five scenarios, slide to the year you think it happens and drop a pin where you think it is. The closer you get, the more you score: up to {format(maxPoints)} points for the year and {format(maxPoints)} for the place.</p>
+          <p>For each of five scenarios, slide to the year you think it happens and drop a pin on the map of the United States where you think it is. The closer you get, the more you score: up to {format(maxPoints)} points for the year and {format(maxPoints)} for the place.</p>
           <button className="primary" onClick={start}>Start game</button>
         </section>
       ) : screen === "play" ? <>

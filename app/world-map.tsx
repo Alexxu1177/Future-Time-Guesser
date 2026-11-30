@@ -1,15 +1,14 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type WheelEvent } from "react";
-import world from "../data/world-map.json";
+import world from "../data/us-map.json";
 import flood from "../data/flood.json";
-import seaIce from "../data/sea-ice.json";
 import { describePlace, project, unproject, type Place } from "../lib/geo";
 
 export type Mark = { guess: Place; answer: Place; label: string };
 type View = { k: number; x: number; y: number };
 
-const maxZoom = 12;
+const maxZoom = 8;
 const home: View = { k: 1, x: 0, y: 0 };
 
 function clampView({ k, x, y }: View): View {
@@ -117,8 +116,6 @@ export default function WorldMap({ year, pin, onPin, marks = [], zoomToMarks = f
     if (place) onPin(place);
   }
 
-  // Each entry holds one outline per year, starting at seaIce.firstYear.
-  const iceYear = Math.max(0, Math.min(seaIce.north_min.length - 1, year - seaIce.firstYear));
   const floodStep = Math.max(0, Math.min(flood.steps.length - 1, Math.floor((year - flood.firstYear) / flood.step)));
 
   return (
@@ -129,8 +126,8 @@ export default function WorldMap({ year, pin, onPin, marks = [], zoomToMarks = f
         tabIndex={0}
         role="application"
         aria-label={onPin
-          ? `World map. Click to drop your pin, or use the arrow keys. ${pin ? `Pin at ${describePlace(pin)}.` : "No pin yet."}`
-          : "World map."}
+          ? `Map of the United States. Click to drop your pin, or use the arrow keys. ${pin ? `Pin at ${describePlace(pin)}.` : "No pin yet."}`
+          : "Map of the United States."}
         className={onPin ? "pickable" : undefined}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -140,15 +137,11 @@ export default function WorldMap({ year, pin, onPin, marks = [], zoomToMarks = f
       >
         <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
           <rect className="sea" x={-50} y={-50} width={world.width + 100} height={world.height + 100} />
-          {/* Sea ice goes under the land so the coastline trims it. */}
-          <path className="ice winter" d={seaIce.north_max[iceYear] + seaIce.south_max[iceYear]} />
-          <path className="ice summer" d={seaIce.north_min[iceYear] + seaIce.south_min[iceYear]} />
           <path className="land" d={world.land} />
           <path className="borders" d={world.borders} />
           <path className="coast" d={world.land} />
           {/* Flooded lowlands are painted in the sea colour over the land, its borders and its old coastline. */}
           <path className="flood" fillRule="evenodd" d={flood.shapes[flood.steps[floodStep]]} />
-          <path className="land-ice" d={world.landIce} />
           {marks.map(mark => {
             const [x1, y1] = project(mark.guess);
             const [x2, y2] = project(mark.answer);

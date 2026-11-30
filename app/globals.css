@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   --paper: #F7F1E8; --panel: #FCF8F1; --ink: #30251F; --muted: #6B5A4E; --line: #DDD0BF; --accent: #993F2C;
-  --sea: #B9CFD8; --land: #E9DBC4; --ice: #FFFFFF; --pin: #1F1A17; --answer: #0E6B6B;
+  --sea: #B9CFD8; --land: #E9DBC4; --pin: #1F1A17; --answer: #0E6B6B;
   background: var(--paper); color: var(--ink); font-family: "Segoe UI", Arial, sans-serif;
 }
 html, body { height: 100%; }
@@ -36,8 +36,8 @@ button:focus-visible, svg:focus-visible { outline: 3px solid #452c23; outline-of
 
 /* The map sits small in the corner and grows when the pointer or keyboard focus is on it. */
 .dock, .thumb { position: absolute; bottom: 1rem; border-radius: .6rem; overflow: hidden; box-shadow: 0 6px 24px rgb(48 37 31 / .28), 0 0 0 1px rgb(48 37 31 / .18); }
-.dock { right: 1.5rem; width: 21rem; aspect-ratio: 2 / 1; transition: width .18s ease-out; }
-.dock:hover, .dock:focus-within { width: min(60rem, 64cqw, calc((100cqh - 2rem) * 2)); }
+.dock { right: 1.5rem; width: 21rem; aspect-ratio: 1000 / 586; transition: width .18s ease-out; }
+.dock:hover, .dock:focus-within { width: min(60rem, 64cqw, calc((100cqh - 2rem) * 1.706)); }
 .dock-hint { position: absolute; left: .5rem; bottom: .5rem; padding: .2rem .55rem; border-radius: 1rem; background: rgb(252 248 241 / .92); font-size: .78rem; font-weight: 600; pointer-events: none; }
 .dock:hover .dock-hint, .dock:focus-within .dock-hint { display: none; }
 .dock:not(:hover):not(:focus-within) .map-zoom { display: none; }
@@ -51,11 +51,8 @@ button:focus-visible, svg:focus-visible { outline: 3px solid #452c23; outline-of
 .map svg:focus-visible { outline-offset: -3px; }
 .sea { fill: var(--sea); }
 .land { fill: var(--land); }
-.ice, .land-ice, .flood { pointer-events: none; }
+.flood { pointer-events: none; }
 .flood { fill: var(--sea); }
-.ice.winter { fill: rgb(255 255 255 / .42); }
-.ice.summer { fill: var(--ice); stroke: rgb(70 100 115 / .55); stroke-width: .6; vector-effect: non-scaling-stroke; }
-.land-ice { fill: #FBFAF7; }
 .borders, .coast { fill: none; vector-effect: non-scaling-stroke; pointer-events: none; }
 .borders { stroke: rgb(48 37 31 / .3); stroke-width: .6; }
 .coast { stroke: rgb(48 37 31 / .5); stroke-width: .7; }
