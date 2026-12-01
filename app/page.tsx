@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import { scenarios, years } from "../data/scenarios";
 import { distanceKm, type Place } from "../lib/geo";
+import Watcher from "./watcher";
 import WorldMap from "./world-map";
 
 type Scenario = (typeof scenarios)[number];
@@ -83,7 +84,7 @@ export default function Game() {
   return (
     <main className={`app ${screen}`}>
       <header className="top">
-        <span className="brand"><span className="mark" aria-hidden="true">◷</span> Future Time Guesser</span>
+        <span className="brand"><span className="mark" aria-hidden="true">◷</span> Future Time Guesser <Watcher /></span>
         {(screen === "play" || screen === "feedback") && <span className="label">Scenario {index + 1} of {rounds.length}</span>}
         {screen !== "intro" && <span className="tally"><strong>{format(total)}</strong> pts</span>}
       </header>

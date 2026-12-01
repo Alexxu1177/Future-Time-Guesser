@@ -32,6 +32,13 @@ Run `npm run typecheck` and `npm run build` with the dev server stopped. Use `np
 - `public/images/` contains all five photos. Replace a photo and its caption and alt text together.
 - `app/layout.tsx` and `app/globals.css` define the English document, metadata and responsive layout.
 
+## Surveillance theatre
+
+When the site opens it shows a "293 cookies accepted" notice and the browser asks for the camera and microphone. Both are part of the piece, in `app/watcher.tsx`:
+
+- The cookie notice is only text. The site sets no cookies.
+- The camera and microphone prompt is the browser's real one. If the visitor allows it, a small live picture of them appears in the header. Nothing is recorded, stored or sent anywhere, and declining changes nothing else. Browsers only offer the prompt on secure pages (the Pages site and `localhost` both count).
+
 ## Map data
 
 The map is self-hosted: no tile server, API key or network request at play time. It covers the 50 states and D.C. only, in the usual layout with Alaska and Hawaii set in below the lower 48, so scenario locations must be inside that area.
