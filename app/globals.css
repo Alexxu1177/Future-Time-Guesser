@@ -25,7 +25,7 @@ button:focus-visible, svg:focus-visible { outline: 3px solid #452c23; outline-of
 .live { position: absolute; top: .25rem; left: .25rem; width: .45rem; height: .45rem; border-radius: 50%; background: #E0362B; box-shadow: 0 0 0 1.5px rgb(255 255 255 / .85); animation: live 1.6s ease-in-out infinite; }
 @keyframes live { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .live { animation: none; } }
-.cookies { position: fixed; left: 1.5rem; bottom: 1.5rem; z-index: 10; display: flex; align-items: center; gap: .75rem; padding: .7rem .7rem .7rem 1rem; border-radius: .5rem; background: var(--ink); color: #FCF8F1; font-weight: 400; box-shadow: 0 6px 24px rgb(48 37 31 / .3); }
+.cookies { position: fixed; left: 1.5rem; bottom: 7rem; z-index: 10; display: flex; align-items: center; gap: .75rem; padding: .7rem .7rem .7rem 1rem; border-radius: .5rem; background: var(--ink); color: #FCF8F1; font-weight: 400; box-shadow: 0 6px 24px rgb(48 37 31 / .3); }
 .cookies button { width: 1.6rem; height: 1.6rem; border-radius: .3rem; color: inherit; font-size: 1.1rem; line-height: 1; opacity: .7; }
 .cookies button:hover { opacity: 1; }
 .cookies button:focus-visible { outline-color: #FCF8F1; }

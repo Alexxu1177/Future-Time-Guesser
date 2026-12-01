@@ -11,6 +11,11 @@ export function project({ lat, lon }: Place): [number, number] {
   return projection([lon, lat]) ?? [-9999, -9999];
 }
 
+/** Whether the US map can show this place at all. */
+export function onMap({ lat, lon }: Place) {
+  return projection([lon, lat]) !== null;
+}
+
 /** Map coordinates back to a place, or null when the point is outside the map's coverage. */
 export function unproject(x: number, y: number): Place | null {
   const inverted = projection.invert?.([x, y]);

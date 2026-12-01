@@ -34,10 +34,13 @@ Run `npm run typecheck` and `npm run build` with the dev server stopped. Use `np
 
 ## Surveillance theatre
 
-When the site opens it shows a "293 cookies accepted" notice and the browser asks for the camera and microphone. Both are part of the piece, in `app/watcher.tsx`:
+When the site opens it shows a "293 cookies accepted" notice and the browser asks for the camera, microphone and location. All of it is part of the piece, in `app/watcher.tsx`:
 
 - The cookie notice is only text. The site sets no cookies.
-- The camera and microphone prompt is the browser's real one. If the visitor allows it, a small live picture of them appears in the header. Nothing is recorded, stored or sent anywhere, and declining changes nothing else. Browsers only offer the prompt on secure pages (the Pages site and `localhost` both count).
+- The prompts are the browser's real ones. If the visitor allows the camera, a small live picture of them appears in the header.
+- With the camera on, the game has a hidden sixth round. The page takes a still of the player while they submit their second guess and shows it as the last image to place. The answer is the current year and, if location was allowed and is on the map, where they are; otherwise that round scores the year only.
+- Nothing is recorded to disk, stored or sent anywhere. The still lives in the page's memory and is gone when the tab closes. Declining any prompt just leaves that part out.
+- Browsers only offer the prompts on secure pages (the Pages site and `localhost` both count). `ASK_LOCATION` at the top of `app/watcher.tsx` turns the location prompt off.
 
 ## Map data
 
