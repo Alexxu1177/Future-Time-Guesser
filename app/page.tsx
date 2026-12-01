@@ -50,6 +50,9 @@ export default function Game() {
   const [guesses, setGuesses] = useState<Guess[]>([]);
   const [year, setYear] = useState<number>(startYear);
   const [pin, setPin] = useState<Place | null>(null);
+  // The map grows when the pointer or keyboard reaches it and stays large, including while
+  // the year slider is dragged, until the pointer goes back to the photo.
+  const [mapOpen, setMapOpen] = useState(false);
   const [rounds, setRounds] = useState<readonly Scenario[]>(scenarios);
 
   const index = Math.min(guesses.length, rounds.length - 1);
@@ -64,6 +67,7 @@ export default function Game() {
     setGuesses([]);
     setYear(startYear);
     setPin(null);
+    setMapOpen(false);
     setScreen("play");
   }
 
@@ -72,6 +76,7 @@ export default function Game() {
     setGuesses([...guesses, current]);
     setYear(startYear);
     setPin(null);
+    setMapOpen(false);
     setScreen(index === rounds.length - 1 ? "results" : "play");
   }
 
@@ -93,10 +98,9 @@ export default function Game() {
         </section>
       ) : screen === "play" ? <>
         <section className="stage">
-          <div className="photo"><img src={scene.image} alt={scene.alt} /></div>
-          <div className="dock">
+          <div className="photo"><img src={scene.image} alt={scene.alt} onPointerEnter={() => setMapOpen(false)} /></div>
+          <div className={mapOpen ? "dock open" : "dock"} onPointerEnter={() => setMapOpen(true)} onFocus={() => setMapOpen(true)}>
             <WorldMap key={index} year={year} pin={pin} onPin={setPin} />
-            <p className="dock-hint">{pin ? "Pin placed · hover to adjust" : "Hover the map, then click to drop your pin"}</p>
           </div>
         </section>
         <footer className="bar">

@@ -36,11 +36,9 @@ button:focus-visible, svg:focus-visible { outline: 3px solid #452c23; outline-of
 
 /* The map sits small in the corner and grows when the pointer or keyboard focus is on it. */
 .dock { position: absolute; bottom: 1rem; border-radius: .6rem; overflow: hidden; box-shadow: 0 6px 24px rgb(48 37 31 / .28), 0 0 0 1px rgb(48 37 31 / .18); }
-.dock { right: 1.5rem; width: 21rem; aspect-ratio: 1000 / 586; transition: width .18s ease-out; }
-.dock:hover, .dock:focus-within { width: min(60rem, 64cqw, calc((100cqh - 2rem) * 1.706)); }
-.dock-hint { position: absolute; left: .5rem; bottom: .5rem; padding: .2rem .55rem; border-radius: 1rem; background: rgb(252 248 241 / .92); font-size: .78rem; font-weight: 600; pointer-events: none; }
-.dock:hover .dock-hint, .dock:focus-within .dock-hint { display: none; }
-.dock:not(:hover):not(:focus-within) .map-zoom { display: none; }
+.dock { right: 1.5rem; width: min(32rem, 40cqw); aspect-ratio: 1000 / 586; transition: width .18s ease-out; }
+.dock.open { width: min(60rem, 64cqw, calc((100cqh - 2rem) * 1.706)); }
+.dock:not(.open) .map-zoom { display: none; }
 .stage-map { position: absolute; inset: 0; }
 
 .map { position: relative; width: 100%; height: 100%; background: var(--sea); }
