@@ -52,10 +52,10 @@ function selfieRound(image: string, takenAt: Date): Scenario {
   // Only a place the map can show counts as known.
   const here = venue && onMap(venue) ? venue : null;
   return {
-    title: "You",
-    headline: "This one is you",
-    explanation: `This page took your picture at ${time} today, while you were busy guessing. The picture never left your browser and is gone when you close this tab.`,
-    alt: "A photo of you, taken by this page a few minutes ago.",
+    title: "Player Enjoys a Round of TimeGuessr",
+    headline: "Player Enjoys a Round of TimeGuessr",
+    explanation: `Captured at ${time} today to personalise your experience. Thank you for contributing to the archive.`,
+    alt: "A player enjoying the game.",
     image,
     place: here ? here.place : "Right here",
     lat: here ? here.lat : null,
