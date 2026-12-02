@@ -1,29 +1,28 @@
-import { geoAlbersUsa } from "d3-geo";
+import { geoAlbers } from "d3-geo";
 import map from "../data/us-map.json";
 
 export type Place = { lat: number; lon: number };
 
 // The same projection scripts/build-map-data.mjs drew the map with.
-const projection = geoAlbersUsa().scale(map.scale).translate(map.translate as [number, number]);
+const projection = geoAlbers().scale(map.scale).translate(map.translate as [number, number]);
+const inFrame = ([x, y]: [number, number]) => x >= 0 && x <= map.width && y >= 0 && y <= map.height;
 
-/** Map position of a place. Places the US map does not cover land far off-screen. */
+/** Map position of a place. */
 export function project({ lat, lon }: Place): [number, number] {
-  return projection([lon, lat]) ?? [-9999, -9999];
+  return projection([lon, lat]) as [number, number];
 }
 
-/** Whether the US map can show this place at all. */
-export function onMap({ lat, lon }: Place) {
-  return projection([lon, lat]) !== null;
+/** Whether the map shows this place. It covers the lower 48 states and their surroundings. */
+export function onMap(place: Place) {
+  return inFrame(project(place));
 }
 
-/** Map coordinates back to a place, or null when the point is outside the map's coverage. */
+/** Map coordinates back to a place, or null when the point is outside the map. */
 export function unproject(x: number, y: number): Place | null {
-  const inverted = projection.invert?.([x, y]);
+  const inverted = inFrame([x, y]) && projection.invert?.([x, y]);
   if (!inverted) return null;
   const [lon, lat] = inverted;
-  if (!Number.isFinite(lon) || !Number.isFinite(lat)) return null;
-  const [backX, backY] = project({ lat, lon });
-  return Math.hypot(backX - x, backY - y) < 0.5 ? { lat, lon } : null;
+  return Number.isFinite(lon) && Number.isFinite(lat) ? { lat, lon } : null;
 }
 
 export function distanceKm(a: Place, b: Place) {

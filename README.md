@@ -44,7 +44,7 @@ When the site opens it shows a "293 cookies accepted" notice and the browser ask
 
 ## Map data
 
-The map is self-hosted: no tile server, API key or network request at play time. It covers the 50 states and D.C. only, in the usual layout with Alaska and Hawaii set in below the lower 48, so scenario locations must be inside that area.
+The map is self-hosted: no tile server, API key or network request at play time. It covers the lower 48 states and D.C. only, so scenario locations must be inside that area. Alaska and Hawaii are left out because the usual way of showing them, shrunk and moved into a corner, makes distances on the map misleading.
 
 - The coastline and state borders are from the US Census Bureau via the `us-atlas` package (public domain).
 - Coastal flooding is deliberately exaggerated. Projected sea-level rise to 2070 is a few tenths of a metre, far too small to see on a national map, so the map raises the sea by 20 times the IPCC AR6 projection for SSP3-7.0 (about 2 m in 2030 and 7.5 m in 2070) and floods ocean-connected land below that level. It changes in five-year steps, uses elevation from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) at about 1 km per cell, and is a visual detail, not a flood forecast. The factor is set at the top of `scripts/fetch-flood.py`.

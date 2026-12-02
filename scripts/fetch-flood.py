@@ -26,7 +26,7 @@ from scipy import ndimage
 EXAGGERATION = 20
 YEARS = range(2030, 2071, 5)
 ZOOM = 7
-REGION = (-180.0, 17.0, -64.0, 72.0)  # West, south, east, north: the United States with Alaska and Hawaii.
+REGION = (-130.0, 20.0, -64.0, 54.0)  # West, south, east, north: the lower 48 states with some margin.
 OCEAN_CELLS = 200_000  # A below-sea-level area this large is open sea, not an inland basin.
 MIN_CELLS = 150  # Ignore flooded patches smaller than this (roughly 200 km2).
 TILES = "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png"

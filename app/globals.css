@@ -45,8 +45,8 @@ section.intro .primary { margin-top: 1rem; }
 
 /* The map sits small in the corner and grows when the pointer or keyboard focus is on it. */
 .dock { position: absolute; bottom: 1rem; border-radius: .6rem; overflow: hidden; box-shadow: 0 6px 24px rgb(48 37 31 / .28), 0 0 0 1px rgb(48 37 31 / .18); }
-.dock { right: 1.5rem; width: 21rem; aspect-ratio: 1000 / 586; transition: width .18s ease-out; }
-.dock.open { width: min(60rem, 64cqw, calc((100cqh - 2rem) * 1.706)); }
+.dock { right: 1.5rem; width: 21rem; aspect-ratio: 1000 / 646; transition: width .18s ease-out; }
+.dock.open { width: min(60rem, 64cqw, calc((100cqh - 2rem) * 1.548)); }
 .dock:not(.open) .map-zoom { display: none; }
 .stage-map { position: absolute; inset: 0; }
 

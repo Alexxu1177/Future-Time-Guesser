@@ -7,7 +7,7 @@ export const firstYear = 2026;
 // Where the game is being played, used as the answer for the final round (a photo of the
 // player). Set it to the presentation venue, for example
 //   { place: "Chicago, Illinois", lat: 41.88, lon: -87.63 }
-// It must be in the 50 states or D.C. While it is null, that round scores the year only.
+// It must be in the lower 48 states or D.C. While it is null, that round scores the year only.
 export const venue: { place: string; lat: number; lon: number } | null = null;
 
 const imageDirectory = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images`;
@@ -17,7 +17,7 @@ const imageDirectory = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images`;
 // PLACEHOLDER TEXT: every explanation, and the last three headlines (which repeat the
 // title), are stand-ins for the team to replace. An empty explanation ("") is not shown.
 // PLACEHOLDER LOCATIONS: the place, lat and lon below are stand-ins until the team
-// assigns real ones. They must be in the 50 states or D.C., which is all the map covers. Replace all three together for each scenario.
+// assigns real ones. They must be in the lower 48 states or D.C., which is all the map covers. Replace all three together for each scenario.
 export const scenarios = [
   {
     title: "Workplace surveillance",
