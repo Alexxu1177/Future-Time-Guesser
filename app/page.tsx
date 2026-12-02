@@ -64,15 +64,6 @@ function selfieRound(image: string, takenAt: Date): Scenario {
   };
 }
 
-function shuffledScenarios() {
-  const shuffled = [...scenarios];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-}
-
 export default function Game() {
   const [screen, setScreen] = useState<"intro" | "play" | "feedback" | "results">("intro");
   const [guesses, setGuesses] = useState<Guess[]>([]);
@@ -107,7 +98,7 @@ export default function Game() {
 
   function start() {
     setSelfie(null);
-    setRounds(shuffledScenarios());
+    setRounds(scenarios); // Always in the order they are listed in data/scenarios.ts.
     setGuesses([]);
     setYear(startYear);
     setPin(null);

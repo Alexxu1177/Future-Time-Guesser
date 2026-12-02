@@ -12,6 +12,7 @@ export const venue: { place: string; lat: number; lon: number } | null = null;
 
 const imageDirectory = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images`;
 
+// The game plays these in the order they are listed here.
 // The headline and explanation are revealed after the player guesses.
 // PLACEHOLDER TEXT: every explanation, and the last three headlines (which repeat the
 // title), are stand-ins for the team to replace. An empty explanation ("") is not shown.
