@@ -36,13 +36,14 @@ section.intro blockquote { margin: 1.25rem 0; border-left: 2px solid var(--accen
 section.intro p:not(.label) { color: var(--muted); line-height: 1.65; margin-bottom: .75rem; }
 section.intro .primary { margin-top: 1rem; }
 
-.stage { position: relative; container-type: size; overflow: hidden; }
-.photo { position: absolute; inset: 1rem 1.5rem; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+.stage { --dock: 21rem; position: relative; container-type: size; overflow: hidden; }
+/* The photo keeps clear of the column the small map sits in, so the map never covers it at rest. */
+.photo { position: absolute; inset: 1rem calc(var(--dock) + 2.5rem) 1rem 1.5rem; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
 .photo img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: .6rem; }
 
 /* The map sits small in the corner and grows when the pointer or keyboard focus is on it. */
 .dock { position: absolute; bottom: 1rem; border-radius: .6rem; overflow: hidden; box-shadow: 0 6px 24px rgb(48 37 31 / .28), 0 0 0 1px rgb(48 37 31 / .18); }
-.dock { right: 1.5rem; width: 21rem; aspect-ratio: 1000 / 646; transition: width .18s ease-out; }
+.dock { right: 1.5rem; width: var(--dock); aspect-ratio: 1000 / 646; transition: width .18s ease-out; }
 .dock.open { width: min(60rem, 64cqw, calc((100cqh - 2rem) * 1.548)); }
 .dock:not(.open) .map-zoom { display: none; }
 .stage-map { position: absolute; inset: 0; }
@@ -70,7 +71,7 @@ section.intro .primary { margin-top: 1rem; }
 .map-zoom button + button { border-top: 1px solid var(--line); }
 .map-zoom button:focus-visible { outline-offset: -3px; }
 
-.bar { display: flex; align-items: center; gap: 2rem; min-height: 5.5rem; padding: .8rem 1.5rem; border-top: 1px solid var(--line); background: var(--panel); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; min-height: 5.5rem; padding: .8rem 1.5rem; border-top: 1px solid var(--line); background: var(--panel); }
 .bar > .primary { margin-left: auto; }
 .slider { --thumb: 1.5rem; flex: 1; display: flex; align-items: center; gap: 1.25rem; }
 .slider label { font-weight: 600; white-space: nowrap; }
@@ -97,16 +98,18 @@ section.intro .primary { margin-top: 1rem; }
 .final { color: var(--muted); }
 .final strong { font: 500 2.4rem/1 Georgia, serif; color: var(--accent); font-variant-numeric: tabular-nums; }
 
-.stage.results { display: grid; grid-template-columns: minmax(0, 1fr) 27rem; }
-.stage.reveal { display: grid; grid-template-columns: 28rem minmax(0, 1fr); }
+/* The single row is capped at the stage's height so a long list or write-up scrolls inside its panel. */
+.stage.results { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) 27rem; }
+.stage.reveal { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 46%) minmax(0, 1fr); }
 .stage:is(.results, .reveal) .stage-map { position: relative; inset: auto; }
 
 /* After a guess: the scene's headline and explanation beside the map. */
-.record { overflow-y: auto; padding: 1.25rem 1.5rem; border-right: 1px solid var(--line); background: var(--panel); }
-.record img { display: block; width: 100%; border-radius: .4rem; margin-bottom: 1rem; }
+.record { min-height: 0; overflow-y: auto; padding: 1.25rem 1.5rem; border-right: 1px solid var(--line); background: var(--panel); }
+/* Capped so the headline and write-up start on screen; the whole picture stays visible. */
+.record img { display: block; max-width: 100%; max-height: 50cqh; border-radius: .4rem; margin-bottom: 1rem; }
 .record h1 { margin: .35rem 0 .75rem; font: 500 1.75rem/1.2 Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
 .record p:not(.label) { color: var(--muted); line-height: 1.6; }
-.results ol { overflow-y: auto; padding: .5rem 1.5rem; border-left: 1px solid var(--line); background: var(--panel); }
+.results ol { min-height: 0; overflow-y: auto; padding: .5rem 1.5rem; border-left: 1px solid var(--line); background: var(--panel); }
 .results ol > li { display: flex; align-items: center; gap: .9rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
 .results ol > li:last-child { border-bottom: 0; }
 .results ol > li img { width: 4.5rem; height: 3.2rem; object-fit: cover; border-radius: .25rem; }

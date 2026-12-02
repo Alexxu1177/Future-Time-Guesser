@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { firstYear, scenarios, venue, years } from "../data/scenarios";
+import { firstYear, presentYear, scenarios, venue, years } from "../data/scenarios";
 import { distanceKm, onMap, type Place } from "../lib/geo";
 import { CookieNotice, useSurveillance, Watching } from "./watcher";
 import WorldMap from "./world-map";
@@ -52,8 +52,8 @@ function selfieRound(image: string, takenAt: Date): Scenario {
   // Only a place the map can show counts as known.
   const here = venue && onMap(venue) ? venue : null;
   return {
-    title: "Player Enjoys a Round of TimeGuessr",
-    headline: "Player Enjoys a Round of TimeGuessr",
+    title: "Player Enjoys a Round of Survle",
+    headline: "Player Enjoys a Round of Survle",
     explanation: `Captured at ${time} today to personalise your experience. Thank you for contributing to the archive.`,
     alt: "A player enjoying the game.",
     image,
@@ -122,7 +122,7 @@ export default function Game() {
   return (
     <main className={`app ${screen}`}>
       <header className="top">
-        <span className="brand"><span className="mark" aria-hidden="true">◷</span> Future Time Guesser</span>
+        <span className="brand"><span className="mark" aria-hidden="true">◷</span> Survle</span>
         {(screen === "play" || screen === "feedback") && <span className="label">Scenario {index + 1} of {rounds.length}</span>}
         {screen !== "intro" && <span className="tally"><strong>{format(total)}</strong> pts</span>}
       </header>
@@ -130,9 +130,9 @@ export default function Game() {
       {screen === "intro" ? (
         <section className="intro">
           <p className="label">{minYear} — {maxYear}</p>
-          <h1>Guess the<br /><em>future.</em></h1>
-          <blockquote>If AI is very successful and recursive self improvement occurs before 2030</blockquote>
-          <p>For each of five scenarios, slide to the year you think it happens and drop a pin on the map of the United States where you think it is. The closer you get, the more you score: up to {format(maxPoints)} points for the year and {format(maxPoints)} for the place.</p>
+          <h1>Guess the<br /><em>past.</em></h1>
+          <blockquote>It is {presentYear}. AI began improving itself before 2030, and these are pictures from the decades that followed.</blockquote>
+          <p>For each of five pictures from the archive, slide to the year you think it was taken and drop a pin on the map of the United States where you think it was. The closer you get, the more you score: up to {format(maxPoints)} points for the year and {format(maxPoints)} for the place.</p>
           <button className="primary" onClick={start}>Start game</button>
         </section>
       ) : screen === "play" ? <>
@@ -144,7 +144,7 @@ export default function Game() {
         </section>
         <footer className="bar">
           <div className="slider">
-            <label htmlFor="year">When is this?</label>
+            <label htmlFor="year">When was this?</label>
             <div className="track">
               <input
                 id="year"
