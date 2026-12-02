@@ -8,7 +8,7 @@ export const firstYear = 2026;
 // player). Set it to the presentation venue, for example
 //   { place: "Chicago, Illinois", lat: 41.88, lon: -87.63 }
 // It must be in the lower 48 states or D.C. While it is null, that round scores the year only.
-export const venue: { place: string; lat: number; lon: number } | null = null;
+export const venue: { place: "Pittsburgh, Pennsylvania"; lat: 40.4406; lon: -79.9959 } | null = null;
 
 const imageDirectory = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images`;
 
