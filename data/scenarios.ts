@@ -20,10 +20,10 @@ const imageDirectory = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images`;
 // assigns real ones. They must be in the lower 48 states or D.C., which is all the map covers. Replace all three together for each scenario.
 export const scenarios = [
   {
-    title: "Students Paint 'Privacy Not Found' on the Fence as Recording Glasses Take Over Campus",
-    headline: "Students Paint 'Privacy Not Found' on the Fence as Recording Glasses Take Over Campus",
-    explanation: "In the year recording glasses went from novelty to normal, students at Carnegie Mellon protested on the Fence, the campus message board they repaint by hand overnight. The people walking past it are wearing the glasses anyway.",
-    alt: "Students Paint 'Privacy Not Found' on the Fence as Recording Glasses Take Over Campus",
+    title: "Everyone who walked past the protest recorded it.",
+    headline: "Everyone who walked past the protest recorded it.",
+    explanation: "Recording glasses go from a novelty to normal in just a few years. Students paint the Fence overnight, by hand, and by morning the people walking past it are wearing them. This photo was taken on a pair.",
+    alt: "Students walk past a campus fence painted with the words '404: Privacy not found'",
     image: `${imageDirectory}/image-1.png`,
     place: "Pittsburgh, Pennsylvania",
     lat: 40.4406,
@@ -31,7 +31,7 @@ export const scenarios = [
     answerYear: 2029,
   },
   {
-    title: "No Mask Mandate",
+    title: "Fear of masked people becomes the new epidemic.",
     headline: "Fear of masked people becomes the new epidemic.",
     explanation: "Drones scan the crowd to ensure that predicted criminals can't enter the stadiums. Face coverings are strictly prohibited. The longer someone spends within six feet of predicted criminals, the more likely they are to commit crimes. ",
     alt: "Spectators entering a stadium at the 2034 Olympics",
@@ -45,6 +45,7 @@ export const scenarios = [
     title: "Homes are the new cubicles.",
     headline: "Homes are the new cubicles.",
     explanation: "Offices closed, and work became monitored home shifts. The ceiling lights are installed and updated by the company's in-house 'electrician'. A man named Martin Locke accumulated nine client-made tracking chips in his body during his career as a consultant.",
+    alt: "Homes are the new cubicles.",
     image: `${imageDirectory}/image-3.png`,
     place: "San Francisco, California",
     lat: 37.7749,
@@ -54,7 +55,7 @@ export const scenarios = [
   {
     title: "Las Vegas gamblers win big on a crash in Lagos",
     headline: "Las Vegas gamblers win big on a crash in Lagos",
-    explanation: "Open camera feeds and predictive models let anyone bet on collisions 12,000 kilometres away, minutes before they happen. The system that price the bets do nothing to stop the crashes.",
+    explanation: "Open camera feeds and predictive models let anyone bet on collisions 12,000 kilometres away, minutes before they happen. The system that prices the bets does nothing to stop the crashes.",
     alt: "Betting on a crash on Kalshi at a party",
     image: `${imageDirectory}/image-4.png`,
     place: "Las Vegas, Nevada",
@@ -63,10 +64,10 @@ export const scenarios = [
     answerYear: 2041,
   },
   {
-    title: "Times Square Billboards Now Cast Passers-by in Their Own Ads",
-    headline: "Times Square Billboards Now Cast Passers-by in Their Own Ads",
-    explanation: "Lenses in the screen frames identified each passer-by and changed the nearest ad to suit them: a luxury watch for the man in the coat, a payment plan for the courier. Nobody else stops to stare.",
-    alt: "Times Square Billboards Now Cast Passers-by in Their Own Ads",
+    title: "Times Square sells you to yourself.",
+    headline: "Times Square sells you to yourself.",
+    explanation: "Lenses in the screen frames identify each passer-by and change the nearest ad to suit them: a luxury watch for the man in the coat, a payment plan for the courier. Nobody else stops to stare.",
+    alt: "Times Square sells you to yourself.",
     image: `${imageDirectory}/image-5.png`,
     place: "New York City, New York",
     lat: 40.7580,
