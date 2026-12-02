@@ -1,5 +1,5 @@
 // The decades labelled under the year slider. Answer years can be any year on the slider.
-export const years = [2030, 2040, 2050, 2060, 2070] as const;
+export const years = [2030, 2040, 2050, 2060] as const;
 
 // The slider starts here, before the first scenario decade, so the present day can be guessed.
 export const firstYear = 2026;
@@ -50,7 +50,7 @@ export const scenarios = [
     place: "San Francisco, California",
     lat: 37.7749,
     lon: -122.4194,
-    answerYear: 2049,
+    answerYear: 2052,
   },
   {
     title: "Las Vegas gamblers win big on a crash in Lagos",
@@ -72,6 +72,6 @@ export const scenarios = [
     place: "New York City, New York",
     lat: 40.7580,
     lon: -73.9855,
-    answerYear: 2044,
+    answerYear: 2046,
   },
 ] as const;
