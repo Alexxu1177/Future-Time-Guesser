@@ -37,7 +37,7 @@ Run `npm run typecheck` and `npm run build` with the dev server stopped. Use `np
 When the site opens it shows a "293 cookies accepted" notice and the browser asks for the camera and microphone. All of it is part of the piece, in `app/watcher.tsx`:
 
 - The cookie notice is only text. The site sets no cookies.
-- The prompts are the browser's real ones. If the visitor allows the camera, a small live picture of them appears in the header.
+- The prompts are the browser's real ones. If the visitor allows the camera, nothing appears on the page; only the browser’s own “camera in use” indicator shows.
 - With the camera on, the game has a hidden sixth round. The page takes a still of the player while they submit their second guess and shows it as the last image to place. The answer is the current year and the `venue` set in `data/scenarios.ts` (where the game is being presented); while `venue` is unset that round scores the year only. The page never asks for the visitor’s location.
 - Nothing is recorded to disk, stored or sent anywhere. The still lives in the page's memory and is gone when the tab closes. Declining any prompt just leaves that part out.
 - Browsers only offer the prompts on secure pages (the Pages site and `localhost` both count).

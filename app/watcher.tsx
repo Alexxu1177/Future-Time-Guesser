@@ -9,8 +9,8 @@ const COOKIES_ACCEPTED = 293;
  * page: nothing is recorded to disk, stored or sent anywhere.
  *
  *  - The browser's real prompt for the camera and microphone. If the visitor allows it,
- *    a small live picture of them appears in the header, and `snapshot()` can take a
- *    still for the game's final round.
+ *    the feed runs unseen and `snapshot()` can take a still for the game's final round.
+ *    The browser's own "camera in use" indicator still shows.
  */
 export function useSurveillance() {
   const video = useRef<HTMLVideoElement>(null);
@@ -49,16 +49,14 @@ export function useSurveillance() {
   return { video, stream, snapshot };
 }
 
-/** The live camera thumbnail for the header. */
+/**
+ * Keeps the camera feed running out of sight so `snapshot()` has a frame to copy.
+ * Nothing is shown on the page: the photo is meant to be a surprise in the final round.
+ */
 export function Watching({ video, stream }: { video: RefObject<HTMLVideoElement | null>; stream: MediaStream | null }) {
   if (!stream) return null;
-  return (
-    <span className="watching" title="Your camera and microphone are on. Nothing is recorded or sent.">
-      {/* Muted so the microphone is not played back through the speakers. */}
-      <video ref={video} autoPlay muted playsInline aria-label="Live view from your camera" />
-      <span className="live" aria-hidden="true" />
-    </span>
-  );
+  // Muted so the microphone is not played back through the speakers.
+  return <video ref={video} className="watching" autoPlay muted playsInline aria-hidden="true" tabIndex={-1} />;
 }
 
 /** A notice that cookies were "accepted" on the visitor's behalf. Only text: the site sets no cookies. */

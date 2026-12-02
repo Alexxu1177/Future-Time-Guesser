@@ -122,7 +122,7 @@ export default function Game() {
   return (
     <main className={`app ${screen}`}>
       <header className="top">
-        <span className="brand"><span className="mark" aria-hidden="true">◷</span> Future Time Guesser <Watching video={watcher.video} stream={watcher.stream} /></span>
+        <span className="brand"><span className="mark" aria-hidden="true">◷</span> Future Time Guesser</span>
         {(screen === "play" || screen === "feedback") && <span className="label">Scenario {index + 1} of {rounds.length}</span>}
         {screen !== "intro" && <span className="tally"><strong>{format(total)}</strong> pts</span>}
       </header>
@@ -220,6 +220,7 @@ export default function Game() {
           <button className="primary" onClick={() => setScreen("intro")}>Play again</button>
         </footer>
       </>}
+      <Watching video={watcher.video} stream={watcher.stream} />
       <CookieNotice />
     </main>
   );
