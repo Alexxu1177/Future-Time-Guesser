@@ -1,6 +1,15 @@
 export const years = [2030, 2040, 2050, 2060, 2070] as const;
 export type Year = (typeof years)[number];
 
+// The slider starts here, before the first scenario decade, so the present day can be guessed.
+export const firstYear = 2026;
+
+// Where the game is being played, used as the answer for the final round (a photo of the
+// player). Set it to the presentation venue, for example
+//   { place: "Chicago, Illinois", lat: 41.88, lon: -87.63 }
+// It must be in the 50 states or D.C. While it is null, that round scores the year only.
+export const venue: { place: string; lat: number; lon: number } | null = null;
+
 const imageDirectory = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images`;
 
 // The headline and explanation are revealed after the player guesses.

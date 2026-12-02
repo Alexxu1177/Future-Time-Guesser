@@ -86,8 +86,9 @@ section.intro .primary { margin-top: 1rem; }
 .slider input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc((.45rem - var(--thumb)) / 2); border: 3px solid var(--panel); border-radius: 50%; background: var(--accent); box-shadow: 0 1px 4px rgb(48 37 31 / .45); }
 .slider input::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: var(--thumb); border: 3px solid var(--panel); border-radius: 50%; background: var(--accent); box-shadow: 0 1px 4px rgb(48 37 31 / .45); }
 .slider input:focus-visible { outline: 3px solid #452c23; outline-offset: 2px; border-radius: 1rem; }
-.ticks { display: flex; justify-content: space-between; padding-inline: calc(var(--thumb) / 2); font: 600 .75rem/1.4 monospace; color: var(--muted); }
-.ticks span { width: 0; display: flex; justify-content: center; }
+.ticks { position: relative; height: 1.1rem; font: 600 .75rem/1.4 monospace; color: var(--muted); }
+/* Each label sits under the thumb's centre for its year, so uneven gaps (2026 to 2030) line up. */
+.ticks span { position: absolute; left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--at)); transform: translateX(-50%); }
 .submit { display: grid; justify-items: center; gap: .25rem; width: 12.5rem; }
 .submit .primary { width: 100%; }
 .submit .note { font-size: .78rem; }

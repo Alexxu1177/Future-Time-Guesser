@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { scenarios, years } from "../data/scenarios";
+import { firstYear, scenarios, venue, years } from "../data/scenarios";
 import { distanceKm, onMap, type Place } from "../lib/geo";
 import { CookieNotice, useSurveillance, Watching } from "./watcher";
 import WorldMap from "./world-map";
@@ -10,7 +10,8 @@ import WorldMap from "./world-map";
 type Scenario = { title: string; headline: string; explanation: string; alt: string; image: string; place: string; lat: number | null; lon: number | null; answerYear: number };
 type Guess = Place & { year: number };
 
-const minYear = years[0];
+const minYear = firstYear;
+const ticks = [firstYear, ...years];
 const maxYear = years[years.length - 1];
 const startYear = Math.round((minYear + maxYear) / 2);
 const maxPoints = 1000;
@@ -46,17 +47,17 @@ function score(guess: Guess, scene: Scenario) {
 const maxScore = (rounds: readonly Scenario[]) => rounds.reduce((sum, scene) => sum + maxPoints * (whereIs(scene) ? 2 : 1), 0);
 
 // The last round: a picture the page took of the player while they were guessing.
-function selfieRound(image: string, takenAt: Date, place: Place | null): Scenario {
+function selfieRound(image: string, takenAt: Date): Scenario {
   const time = takenAt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
   // Only a place the map can show counts as known.
-  const here = place && onMap(place) ? place : null;
+  const here = venue && onMap(venue) ? venue : null;
   return {
     title: "You",
     headline: "This one is you",
-    explanation: `This page took your picture at ${time} today, while you were busy guessing. ${here ? "Your browser also told it where you are. " : ""}The picture never left your browser and is gone when you close this tab.`,
+    explanation: `This page took your picture at ${time} today, while you were busy guessing. The picture never left your browser and is gone when you close this tab.`,
     alt: "A photo of you, taken by this page a few minutes ago.",
     image,
-    place: here ? "Where you are now" : place ? "Somewhere off this map" : "Location not shared",
+    place: here ? here.place : "Right here",
     lat: here ? here.lat : null,
     lon: here ? here.lon : null,
     answerYear: takenAt.getFullYear(),
@@ -123,7 +124,7 @@ export default function Game() {
     const last = index === rounds.length - 1;
     // If the camera is on, the game has one more round than it admitted to.
     const taken = last && rounds.length === scenarios.length ? selfie ?? takeSelfie() : null;
-    if (taken) setRounds([...rounds, selfieRound(taken.image, taken.takenAt, watcher.place)]);
+    if (taken) setRounds([...rounds, selfieRound(taken.image, taken.takenAt)]);
     setScreen(last && !taken ? "results" : "play");
   }
 
@@ -137,7 +138,7 @@ export default function Game() {
 
       {screen === "intro" ? (
         <section className="intro">
-          <p className="label">2030 — 2070</p>
+          <p className="label">{minYear} — {maxYear}</p>
           <h1>Guess the<br /><em>future.</em></h1>
           <blockquote>If AI is very successful and recursive self improvement occurs before 2030</blockquote>
           <p>For each of five scenarios, slide to the year you think it happens and drop a pin on the map of the United States where you think it is. The closer you get, the more you score: up to {format(maxPoints)} points for the year and {format(maxPoints)} for the place.</p>
@@ -164,7 +165,9 @@ export default function Game() {
                 onChange={event => setYear(Number(event.target.value))}
                 style={{ "--fill": `${((year - minYear) / (maxYear - minYear)) * 100}%` } as CSSProperties}
               />
-              <div className="ticks" aria-hidden="true">{years.map(tick => <span key={tick}>{tick}</span>)}</div>
+              <div className="ticks" aria-hidden="true">{ticks.map(tick => (
+                <span key={tick} style={{ "--at": (tick - minYear) / (maxYear - minYear) } as CSSProperties}>{tick}</span>
+              ))}</div>
             </div>
             <output htmlFor="year">{year}</output>
           </div>

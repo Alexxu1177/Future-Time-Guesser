@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-import type { Place } from "../lib/geo";
 
 const COOKIES_ACCEPTED = 293;
-// Set to false to stop asking where the visitor is. The final "you" round then has no place to score.
-const ASK_LOCATION = true;
 
 /**
  * Surveillance theatre that starts when the site opens. Everything here stays in the
@@ -14,12 +11,10 @@ const ASK_LOCATION = true;
  *  - The browser's real prompt for the camera and microphone. If the visitor allows it,
  *    a small live picture of them appears in the header, and `snapshot()` can take a
  *    still for the game's final round.
- *  - The browser's real prompt for location, used as the answer to that round.
  */
 export function useSurveillance() {
   const video = useRef<HTMLVideoElement>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
-  const [place, setPlace] = useState<Place | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -30,12 +25,6 @@ export function useSurveillance() {
       granted = media;
       setStream(media);
     }).catch(() => { /* Declined or no devices: the game carries on without them. */ });
-    if (ASK_LOCATION) navigator.geolocation?.getCurrentPosition(
-      // Two decimal places is about a kilometre, which is all a national map can show.
-      ({ coords }) => { if (!cancelled) setPlace({ lat: Number(coords.latitude.toFixed(2)), lon: Number(coords.longitude.toFixed(2)) }); },
-      () => { /* Declined or unavailable. */ },
-      { maximumAge: 600_000, timeout: 20_000 },
-    );
     return () => {
       cancelled = true;
       granted?.getTracks().forEach(track => track.stop());
@@ -57,7 +46,7 @@ export function useSurveillance() {
     return canvas.toDataURL("image/jpeg", 0.9);
   }
 
-  return { video, stream, place, snapshot };
+  return { video, stream, snapshot };
 }
 
 /** The live camera thumbnail for the header. */
