@@ -52,8 +52,8 @@ function selfieRound(image: string, takenAt: Date): Scenario {
   // Only a place the map can show counts as known.
   const here = venue && onMap(venue) ? venue : null;
   return {
-    title: "Player Enjoys a Round of TimeGuessr",
-    headline: "Player Enjoys a Round of TimeGuessr",
+    title: "Player Enjoys a Round of Survle",
+    headline: "Player Enjoys a Round of Survle",
     explanation: `Captured at ${time} today to personalise your experience. Thank you for contributing to the archive.`,
     alt: "A player enjoying the game.",
     image,
@@ -122,7 +122,7 @@ export default function Game() {
   return (
     <main className={`app ${screen}`}>
       <header className="top">
-        <span className="brand"><span className="mark" aria-hidden="true">◷</span> Future Time Guesser</span>
+        <span className="brand"><span className="mark" aria-hidden="true">◷</span> Survle</span>
         {(screen === "play" || screen === "feedback") && <span className="label">Scenario {index + 1} of {rounds.length}</span>}
         {screen !== "intro" && <span className="tally"><strong>{format(total)}</strong> pts</span>}
       </header>

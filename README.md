@@ -1,4 +1,4 @@
-# Future Time Guesser
+# Survle
 
 A local, five-scenario game built with Next.js App Router, React, TypeScript and Tailwind CSS. For each pictured future, slide to the year you think it happens and drop a pin on a map of the United States where you think it is. You score up to 1,000 points for the year and 1,000 for the place, then play again. As a background detail, the map’s low-lying coasts flood as the year on the slider advances. It is designed for desktop browsers.
 
@@ -9,8 +9,8 @@ Install Git and Node.js 24 LTS (including npm). If you use nvm on macOS or Linux
 These commands work in Windows PowerShell, macOS Terminal (zsh), and Linux bash. The explicit checkout folder keeps its capitalization consistent on case-sensitive systems.
 
 ```
-git clone https://github.com/Alexxu1177/Future-Time-Guesser.git future-time-guesser
-cd future-time-guesser
+git clone https://github.com/Alexxu1177/Future-Time-Guesser.git survle
+cd survle
 npm ci
 npm run dev
 ```

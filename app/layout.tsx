@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Future Time Guesser",
+  title: "Survle",
   description: "Explore five possible futures and guess their decades.",
 };
 
