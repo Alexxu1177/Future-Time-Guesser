@@ -1,23 +1,28 @@
-import { geoEquirectangular } from "d3-geo";
-import world from "../data/world-map.json";
+import { geoAlbers } from "d3-geo";
+import map from "../data/us-map.json";
 
 export type Place = { lat: number; lon: number };
 
-// Must match the projection used by scripts/build-map-data.mjs.
-const projection = geoEquirectangular().fitSize([world.width, world.height], { type: "Sphere" });
+// The same projection scripts/build-map-data.mjs drew the map with.
+const projection = geoAlbers().scale(map.scale).translate(map.translate as [number, number]);
+const inFrame = ([x, y]: [number, number]) => x >= 0 && x <= map.width && y >= 0 && y <= map.height;
 
+/** Map position of a place. */
 export function project({ lat, lon }: Place): [number, number] {
   return projection([lon, lat]) as [number, number];
 }
 
-/** Map coordinates back to a place, or null when the point is off the globe. */
+/** Whether the map shows this place. It covers the lower 48 states and their surroundings. */
+export function onMap(place: Place) {
+  return inFrame(project(place));
+}
+
+/** Map coordinates back to a place, or null when the point is outside the map. */
 export function unproject(x: number, y: number): Place | null {
-  const inverted = projection.invert?.([x, y]);
+  const inverted = inFrame([x, y]) && projection.invert?.([x, y]);
   if (!inverted) return null;
   const [lon, lat] = inverted;
-  if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
-  const [backX, backY] = project({ lat, lon });
-  return Math.hypot(backX - x, backY - y) < 0.5 ? { lat, lon } : null;
+  return Number.isFinite(lon) && Number.isFinite(lat) ? { lat, lon } : null;
 }
 
 export function distanceKm(a: Place, b: Place) {

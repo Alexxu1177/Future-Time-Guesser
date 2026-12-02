@@ -7,5 +7,5 @@ next-env.d.ts
 npm-debug.log*
 .DS_Store
 inputs/
-sea-ice-cache/
 flood-cache/
+__pycache__/

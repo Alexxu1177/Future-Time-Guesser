@@ -1,90 +1,55 @@
-// Regenerates data/world-map.json (coastlines, borders, land ice), data/sea-ice.json
-// (projected sea-ice edge for every year of the game) and data/flood.json (exaggerated
-// coastal flooding in five-year steps).
+// Regenerates data/us-map.json (coastline and state borders) and data/flood.json
+// (exaggerated coastal flooding in five-year steps).
 //
 // Usage: node scripts/build-map-data.mjs <inputs folder>
-// The inputs folder needs:
-//   sea-ice-grid.json                         from scripts/fetch-sea-ice.py
-//   flood-rings.json                          from scripts/fetch-flood.py
-//   ne_50m_glaciated_areas.geojson            } Natural Earth (public domain), from
-//   ne_50m_antarctic_ice_shelves_polys.geojson } github.com/nvkelso/natural-earth-vector/tree/master/geojson
-// Coastlines and borders come from Natural Earth 1:50m via the `world-atlas` package.
+// The inputs folder needs flood-rings.json from scripts/fetch-flood.py.
+// The coastline and state borders come from the US Census Bureau via the `us-atlas`
+// package (public domain).
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { contours } from "d3-contour";
-import { geoEquirectangular, geoPath } from "d3-geo";
-import { feature, mesh } from "topojson-client";
+import { geoAlbers, geoPath } from "d3-geo";
+import { merge, mesh } from "topojson-client";
 
 const WIDTH = 1000;
-const ICE_EDGE = 15; // Percent concentration; the usual definition of sea-ice extent.
 
 const inputs = process.argv[2];
 if (!inputs) throw new Error("Pass the folder holding the input files (see the top of this script).");
 const require = createRequire(import.meta.url);
 const read = file => JSON.parse(readFileSync(join(inputs, file), "utf8"));
-const round = value => Number(value.toFixed(1));
 
-// A plain longitude/latitude grid: unlike equal-area projections it leaves the polar seas
-// tall enough for the sea-ice changes to be seen, at the cost of stretching them sideways.
-const projection = geoEquirectangular().fitWidth(WIDTH, { type: "Sphere" });
+// The lower 48 states and D.C. only. Alaska and Hawaii are left out because the usual
+// way of showing them, shrunk and moved into a corner, makes distances on the map lie:
+// a pin in the Alaska inset looks close to Texas but is scored as thousands of km away.
+const us = require("us-atlas/states-10m.json");
+const LEFT_OUT = new Set(["02", "15"]); // Alaska, Hawaii. Ids of 60 and up are territories.
+const states = us.objects.states.geometries.filter(state => !LEFT_OUT.has(state.id) && Number(state.id) < 60);
+const nation = merge(us, states);
+const MARGIN = 18; // A little sea around the coast.
+const projection = geoAlbers().fitWidth(WIDTH - 2 * MARGIN, nation);
+projection.translate(projection.translate().map(value => value + MARGIN));
 const path = geoPath(projection).digits(1);
-const height = Math.ceil(path.bounds({ type: "Sphere" })[1][1]);
-const world = require("world-atlas/countries-50m.json");
-
-// These shapes are defined in plain longitude/latitude space, so project each vertex
-// directly instead of treating edges as great-circle arcs.
-function ringPath(ring, minGap) {
-  let out = "";
-  let last = null;
-  ring.forEach(([lon, lat], i) => {
-    const [x, y] = projection([Math.max(-180, Math.min(180, lon)), Math.max(-90, Math.min(90, lat))]);
-    if (last && i < ring.length - 1 && Math.hypot(x - last[0], y - last[1]) < minGap) return;
-    out += `${last ? "L" : "M"}${round(x)},${round(y)}`;
-    last = [x, y];
-  });
-  return `${out}Z`;
-}
-const polygonsPath = (polygons, minGap) => polygons.map(polygon => polygon.map(ring => ringPath(ring, minGap)).join("")).join("");
-const geometryPolygons = geometry => (geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates);
-
-// ---- Land ice (drawn at its present extent) --------------------------------
-const landIce = ["ne_50m_glaciated_areas.geojson", "ne_50m_antarctic_ice_shelves_polys.geojson"]
-  .flatMap(file => read(file).features).map(({ geometry }) => polygonsPath(geometryPolygons(geometry), 0.4)).join("");
-
-// ---- Sea ice ---------------------------------------------------------------
-const ice = read("sea-ice-grid.json");
-const lonStep = ice.lons[1] - ice.lons[0];
-function iceEdge(grid, lats) {
-  const latStep = lats[1] - lats[0];
-  // Pad with an ice-free ring so every shape closes, then contour at the edge threshold.
-  const columns = ice.lons.length + 2;
-  const rows = lats.length + 2;
-  const values = new Float64Array(columns * rows);
-  const poleRow = Math.abs(lats[0]) > Math.abs(lats[lats.length - 1]) ? 0 : lats.length - 1;
-  for (let row = 0; row < lats.length; row++) for (let column = 0; column < ice.lons.length; column++) values[(row + 1) * columns + column + 1] = grid[row][column];
-  // Repeat the edge cells outward so ice that reaches the pole or the date line is not cut short of it.
-  for (let row = 1; row <= lats.length; row++) { values[row * columns] = values[row * columns + 1]; values[row * columns + columns - 1] = values[row * columns + columns - 2]; }
-  const from = (poleRow + 1) * columns;
-  const to = (poleRow === 0 ? 0 : rows - 1) * columns;
-  for (let column = 0; column < columns; column++) values[to + column] = values[from + column];
-  const [shape] = contours().size([columns, rows]).thresholds([ICE_EDGE])(values);
-  const toLonLat = ([x, y]) => [ice.lons[0] + (x - 1.5) * lonStep, lats[0] + (y - 1.5) * latStep];
-  return polygonsPath(shape.coordinates.map(polygon => polygon.map(ring => ring.map(toLonLat))), 0.5);
-}
-const years = Array.from({ length: ice.lastYear - ice.firstYear + 1 }, (_, i) => ice.firstYear + i);
-const seaIce = {};
-for (const [layer, grids] of Object.entries(ice.layers)) {
-  const lats = ice.lats[layer.split("_")[0]];
-  seaIce[layer] = years.map((_, i) => iceEdge(grids[i], lats));
-}
+const height = Math.ceil(path.bounds(nation)[1][1] + MARGIN);
 
 // ---- Flooding --------------------------------------------------------------
 const flood = read("flood-rings.json");
-// Elevations are whole metres, so neighbouring periods can share a shape: store each once.
+// Keep only the parts of each outline that fall on the map, thinned to the detail the map can show.
+const SPACING = 0.5;
+function ringPath(ring) {
+  const points = [];
+  for (const position of ring) {
+    const point = projection(position);
+    if (!point || point[0] < -5 || point[0] > WIDTH + 5 || point[1] < -5 || point[1] > height + 5) continue;
+    const last = points[points.length - 1];
+    if (!last || Math.hypot(point[0] - last[0], point[1] - last[1]) >= SPACING) points.push(point);
+  }
+  if (points.length < 4) return "";
+  return `M${points.map(([x, y]) => `${Number(x.toFixed(1))},${Number(y.toFixed(1))}`).join("L")}Z`;
+}
+// Elevations are coarse, so neighbouring periods can share a shape: store each once.
 const floodShapes = [];
 const floodSteps = flood.levels.map(level => {
-  const d = level.rings.map(ring => ringPath(ring, 0.3)).join("");
+  const d = level.rings.map(ringPath).join("");
   if (!floodShapes.includes(d)) floodShapes.push(d);
   return floodShapes.indexOf(d);
 });
@@ -95,19 +60,13 @@ writeFileSync("data/flood.json", JSON.stringify({
   steps: floodSteps,
   shapes: floodShapes,
 }));
-writeFileSync("data/world-map.json", JSON.stringify({
+writeFileSync("data/us-map.json", JSON.stringify({
   width: WIDTH,
   height,
-  land: path(feature(world, world.objects.land)),
-  borders: path(mesh(world, world.objects.countries, (a, b) => a !== b)),
-  landIce,
+  scale: projection.scale(),
+  translate: projection.translate(),
+  land: path(nation),
+  borders: path(mesh(us, { type: "GeometryCollection", geometries: states }, (a, b) => a !== b)),
 }));
-writeFileSync("data/sea-ice.json", JSON.stringify({
-  scenario: { ssp370: "SSP3-7.0", ssp585: "SSP5-8.5" }[ice.scenario] ?? ice.scenario,
-  models: ice.models.length,
-  firstYear: ice.firstYear,
-  ...seaIce,
-}));
-console.log(`${ice.models.length} models, ${years.length} years, map ${WIDTH}x${height}`);
+console.log(`map ${WIDTH}x${height}; land ${path(nation).length} chars`);
 console.log("flood steps", floodSteps.join(" "), "shape sizes", floodShapes.map(d => d.length).join(" "));
-for (const [layer, paths] of Object.entries(seaIce)) console.log(layer, "path sizes", [0, 10, 20, 30, 40].map(i => paths[i].length).join(" "));
