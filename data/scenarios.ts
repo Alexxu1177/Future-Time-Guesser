@@ -1,6 +1,10 @@
 // The decades labelled under the year slider. Answer years can be any year on the slider.
 export const years = [2030, 2040, 2050, 2060] as const;
 
+// The year the game pretends it is being played in: it looks back on its pictures as history.
+// Only the start screen's wording uses this.
+export const presentYear = 2060;
+
 // The slider starts here, before the first scenario decade, so the present day can be guessed.
 export const firstYear = 2026;
 
